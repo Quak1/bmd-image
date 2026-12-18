@@ -4,7 +4,7 @@ FROM alpine:3.24 AS bmd
 ARG URL
 RUN apk --no-cache add curl && \
     mkdir -p /defaults && \
-    curl -# -L -o /defaults/bmd.deb ${JDOWNLOADER_URL}
+    curl -# -L -o /defaults/bmd.deb ${URL}
 
 FROM jlesage/baseimage-gui:ubuntu-22.04-v4
 COPY --from=bmd /defaults/bmd.deb /tmp/bmd.deb
